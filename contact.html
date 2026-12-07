@@ -1,0 +1,672 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Corner - Contact</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8f0;
+    color: #3e2723;
+    transition: 0.3s;
+}
+
+body.dark-mode {
+    background: #211b19;
+    color: #fff8f0;
+}
+
+/* HEADER AND NAVBAR */
+header {
+    background: #4e342e;
+    padding: 15px 5%;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.logo-icon {
+    width: 50px;
+    height: 50px;
+    background: #fff8f0;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+}
+
+.logo-text h1 {
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 25px;
+}
+
+.logo-text span {
+    color: #ffcc80;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    color: #ffcc80;
+}
+
+.login-link {
+    background: #ffcc80;
+    color: #4e342e !important;
+    padding: 9px 18px;
+    border-radius: 20px;
+}
+
+.menu-btn {
+    display: none;
+    background: #ffcc80;
+    color: #4e342e;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.theme-btn {
+    background: #ffcc80;
+    color: #4e342e;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* SEARCH SECTION */
+.search-section {
+    text-align: center;
+    padding: 20px;
+}
+
+.search-box {
+    width: 80%;
+    max-width: 450px;
+    padding: 12px;
+    border: 2px solid #8d6e63;
+    border-radius: 25px;
+    font-size: 15px;
+}
+
+.search-result {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.search-result a {
+    color: #8d6e63;
+    text-decoration: underline;
+}
+
+/* CONTACT SECTION */
+.contact {
+    padding: 60px 20px;
+    background: #efebe9;
+    text-align: center;
+    min-height: 75vh;
+}
+
+body.dark-mode .contact {
+    background: #302522;
+}
+
+.contact h2 {
+    color: #75451f;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+body.dark-mode .contact h2 {
+    color: #ffcc80;
+}
+
+.contact p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.contact form {
+    max-width: 500px;
+    margin: 25px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+}
+
+body.dark-mode .contact form {
+    background: #382923;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+body.dark-mode .contact input,
+body.dark-mode .contact textarea {
+    background: #211b19;
+    color: white;
+    border-color: #777;
+}
+
+.contact textarea {
+    height: 120px;
+    resize: none;
+}
+
+/* ERROR MESSAGE */
+.field-error {
+    display: block;
+    color: red;
+    font-size: 13px;
+    text-align: left;
+    margin-top: -10px;
+    margin-bottom: 2px;
+    min-height: 16px;
+}
+
+.btn {
+    background: #8d6e63;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #5d4037;
+}
+
+.form-message {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.back {
+    margin-top: 25px;
+}
+
+/* FOOTER */
+.footer {
+    background: #171717;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 40px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.footer-links a:hover {
+    color: #d4a35c;
+}
+
+.footer h3 {
+    color: #d4a35c;
+    margin-bottom: 8px;
+}
+
+.footer p {
+    margin: 0;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width: 900px) {
+    .menu-btn {
+        display: block;
+    }
+
+    nav ul {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+}
+
+@media(max-width: 600px) {
+    .contact h2 {
+        font-size: 28px;
+    }
+
+    .contact form {
+        padding: 20px;
+    }
+
+    .search-box {
+        width: 95%;
+    }
+
+    .footer-links {
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+<nav>
+
+    <a href="home.html" class="logo">
+        <div class="logo-icon">☕</div>
+
+        <div class="logo-text">
+            <h1>Cafe Corner</h1>
+            <span>BREW • BITE • RELAX</span>
+        </div>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" type="button">☰</button>
+
+    <ul id="navLinks">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html">Cart 🛒</a></li>
+        <li><a href="login.html" class="login-link">Login</a></li>
+    </ul>
+
+    <button class="theme-btn" id="themeBtn" type="button">
+        🌙 Dark Mode
+    </button>
+
+</nav>
+</header>
+
+<!-- SEARCH -->
+<section class="search-section">
+
+    <input
+        type="search"
+        id="searchInput"
+        class="search-box"
+        placeholder="Search Home, About, Menu, Reviews..."
+    >
+
+    <p id="searchResult" class="search-result"></p>
+
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact">
+
+    <h2>Contact Us</h2>
+
+    <p>
+        Have any questions or suggestions?
+        Feel free to contact Cafe Corner.
+        We would love to hear from you!
+    </p>
+
+    <form id="contactForm" novalidate>
+
+        <input
+            type="text"
+            id="contactName"
+            placeholder="Enter Your Name"
+            minlength="3"
+            maxlength="40"
+            required
+        >
+        <small class="field-error" id="contactNameError"></small>
+
+        <input
+            type="email"
+            id="contactEmail"
+            placeholder="Enter Your Email"
+            required
+        >
+        <small class="field-error" id="contactEmailError"></small>
+
+        <input
+            type="tel"
+            id="contactMobile"
+            placeholder="Enter Your Mobile Number"
+            maxlength="10"
+            pattern="[0-9]{10}"
+            required
+        >
+        <small class="field-error" id="contactMobileError"></small>
+
+        <textarea
+            id="contactMessage"
+            placeholder="Write Your Message"
+            minlength="5"
+            maxlength="500"
+            required
+        ></textarea>
+
+        <!-- Message box ke niche koi error nahi hai -->
+
+        <button type="submit" class="btn">
+            Send Message
+        </button>
+
+        <p id="formMessage" class="form-message"
+           aria-live="polite"></p>
+
+    </form>
+
+    <div class="back">
+        <a href="home.html" class="btn">
+            ← Back to Home
+        </a>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-links">
+        <a href="home.html">Home</a>
+        <a href="menu.html">Shop</a>
+        <a href="menu.html">Categories</a>
+        <a href="about.html">About</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="cart.html">Cart</a>
+    </div>
+
+    <h3>Cafe Corner</h3>
+
+    <p>© 2026 Cafe Corner | Your Style, Your Identity</p>
+
+</footer>
+
+<script>
+
+// 1. MOBILE NAVIGATION
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function() {
+
+    navLinks.classList.toggle("show");
+
+    menuBtn.textContent =
+        navLinks.classList.contains("show") ? "✖" : "☰";
+
+});
+
+
+// 2. DARK MODE
+const themeBtn = document.getElementById("themeBtn");
+
+try {
+    if (localStorage.getItem("cafeTheme") === "dark") {
+        document.body.classList.add("dark-mode");
+    }
+} catch (error) {
+    console.log("Theme storage is unavailable.");
+}
+
+function updateThemeButton() {
+
+    const isDark =
+        document.body.classList.contains("dark-mode");
+
+    themeBtn.textContent = isDark
+        ? "☀️ Light Mode"
+        : "🌙 Dark Mode";
+
+}
+
+updateThemeButton();
+
+themeBtn.addEventListener("click", function() {
+
+    document.body.classList.toggle("dark-mode");
+
+    const currentTheme =
+        document.body.classList.contains("dark-mode")
+        ? "dark" : "light";
+
+    try {
+        localStorage.setItem("cafeTheme", currentTheme);
+    } catch (error) {
+        console.log("Unable to save theme.");
+    }
+
+    updateThemeButton();
+
+});
+
+
+// 3. WEBSITE PAGE SEARCH
+const searchInput = document.getElementById("searchInput");
+const searchResult = document.getElementById("searchResult");
+
+const pages = [
+    { name: "Home", url: "home.html" },
+    { name: "About", url: "about.html" },
+    { name: "Menu", url: "menu.html" },
+    { name: "Reviews", url: "reviews.html" },
+    { name: "Contact", url: "contact.html" },
+    { name: "Cart", url: "cart.html" },
+    { name: "Login", url: "login.html" }
+];
+
+searchInput.addEventListener("input", function() {
+
+    const value = searchInput.value.trim().toLowerCase();
+
+    searchResult.replaceChildren();
+
+    if (value === "") {
+        return;
+    }
+
+    const foundPages = pages.filter(function(page) {
+        return page.name.toLowerCase().includes(value);
+    });
+
+    if (foundPages.length > 0) {
+
+        foundPages.forEach(function(page, index) {
+
+            const link = document.createElement("a");
+
+            link.href = page.url;
+            link.textContent = page.name;
+
+            if (index > 0) {
+                searchResult.append(" | ");
+            }
+
+            searchResult.appendChild(link);
+
+        });
+
+    } else {
+
+        searchResult.textContent = "No page found!";
+
+    }
+
+});
+
+
+// 4. CONTACT FORM VALIDATION
+const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
+
+contactForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("contactName").value.trim();
+    const email = document.getElementById("contactEmail").value.trim();
+    const mobile = document.getElementById("contactMobile").value.trim();
+    const message = document.getElementById("contactMessage").value.trim();
+
+    const nameError = document.getElementById("contactNameError");
+    const emailError = document.getElementById("contactEmailError");
+    const mobileError = document.getElementById("contactMobileError");
+
+    // CLEAR OLD ERROR MESSAGES
+    nameError.textContent = "";
+    emailError.textContent = "";
+    mobileError.textContent = "";
+    formMessage.textContent = "";
+
+    let isValid = true;
+
+    // NAME VALIDATION
+    if (name === "") {
+
+        nameError.textContent = "Please enter your name.";
+        isValid = false;
+
+    } else if (!/^[a-zA-Z ]{3,40}$/.test(name)) {
+
+        nameError.textContent =
+            "Please enter a valid name (3 to 40 letters).";
+
+        isValid = false;
+
+    }
+
+    // EMAIL VALIDATION
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (email === "") {
+
+        emailError.textContent = "Please enter your email.";
+        isValid = false;
+
+    } else if (!emailPattern.test(email)) {
+
+        emailError.textContent =
+            "Please enter a valid email address.";
+
+        isValid = false;
+
+    }
+
+    // MOBILE NUMBER VALIDATION
+    if (mobile === "") {
+
+        mobileError.textContent =
+            "Please enter your mobile number.";
+
+        isValid = false;
+
+    } else if (!/^[0-9]{10}$/.test(mobile)) {
+
+        mobileError.textContent =
+            "Mobile number must contain exactly 10 digits.";
+
+        isValid = false;
+
+    }
+
+    // MESSAGE VALIDATION
+    // No separate error below the message box
+    if (message === "" || message.length < 5) {
+        isValid = false;
+    }
+
+    // GENERAL ERROR MESSAGE
+    if (!isValid) {
+
+        formMessage.style.color = "red";
+
+        formMessage.textContent =
+            "We cannot send the message! Please enter all details.";
+
+        return;
+
+    }
+
+    // SUCCESS MESSAGE
+    formMessage.style.color = "green";
+
+    formMessage.textContent =
+        "Thank you, " + name +
+        "! Your message has been submitted successfully.";
+
+    contactForm.reset();
+
+});
+
+</script>
+
+</body>
+</html>

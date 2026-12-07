@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Corner - Home</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff8f0;
+            color: #3e2723;
+            transition: 0.3s;
+        }
+
+        body.dark-mode {
+            background-color: #211b19;
+            color: #fff8f0;
+        }
+
+        /* HEADER AND NAVBAR */
+        header {
+            background-color: #4e342e;
+            padding: 15px 5%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #fff8f0;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+        }
+
+        .logo-text h1 {
+            color: white;
+            font-family: Georgia, serif;
+            font-size: 25px;
+        }
+
+        .logo-text span {
+            color: #ffcc80;
+            font-size: 8px;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            color: #ffcc80;
+        }
+
+        .login-link {
+            background-color: #ffcc80;
+            color: #4e342e !important;
+            padding: 9px 18px;
+            border-radius: 20px;
+        }
+
+        .menu-btn {
+            display: none;
+            background-color: #ffcc80;
+            color: #4e342e;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .theme-btn {
+            background-color: #ffcc80;
+            color: #4e342e;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* SEARCH BAR */
+        .search-section {
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        .search-box {
+            width: 80%;
+            max-width: 450px;
+            padding: 12px;
+            border: 2px solid #8d6e63;
+            border-radius: 25px;
+            font-size: 15px;
+        }
+
+        .search-result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .search-result a {
+            color: #8d6e63;
+        }
+
+        /* HOME SECTION */
+        .home {
+            height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    rgba(62, 39, 35, 0.7),
+                    rgba(62, 39, 35, 0.7)
+                ),
+                url("https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .home h2 {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .home p {
+            font-size: 20px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #8d6e63;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #5d4037;
+        }
+
+        /* GALLERY */
+        .gallery {
+            padding: 40px 8%;
+            text-align: center;
+        }
+
+        body.dark-mode .gallery {
+            background-color: #211b19;
+        }
+
+        .gallery h2 {
+            margin-bottom: 25px;
+        }
+
+        .gallery-images {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-images img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .gallery-images img:hover {
+            transform: scale(1.03);
+            transition: 0.3s;
+        }
+
+        /* IMAGE PREVIEW */
+        .preview {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .preview img {
+            max-width: 85%;
+            max-height: 80%;
+        }
+
+        .close-preview {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 35px;
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #171717;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 40px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .footer-links a:hover {
+            color: #d4a35c;
+        }
+
+        .footer h3 {
+            color: #d4a35c;
+            margin-bottom: 8px;
+        }
+
+        .footer p {
+            margin: 0;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 900px) {
+            .menu-btn {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .gallery-images {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .home h2 {
+                font-size: 35px;
+            }
+
+            .home p {
+                font-size: 16px;
+            }
+
+            .gallery-images {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                width: 95%;
+            }
+
+            .footer-links {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <nav>
+
+        <a href="home.html" class="logo">
+            <div class="logo-icon">☕</div>
+
+            <div class="logo-text">
+                <h1>Cafe Corner</h1>
+                <span>BREW • BITE • RELAX</span>
+            </div>
+        </a>
+
+        <button class="menu-btn" id="menuBtn" type="button">
+            ☰
+        </button>
+
+        <ul id="navLinks">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="cart.html">Cart 🛒</a></li>
+            <li><a href="login.html" class="login-link">Login</a></li>
+        </ul>
+
+        <button class="theme-btn" id="themeBtn" type="button">
+            🌙 Dark Mode
+        </button>
+
+    </nav>
+</header>
+
+<!-- SEARCH SECTION -->
+<section class="search-section">
+
+    <input
+        type="search"
+        id="searchInput"
+        class="search-box"
+        placeholder="Search Home, About, Menu, Reviews..."
+    >
+
+    <p id="searchResult" class="search-result"></p>
+
+</section>
+
+<!-- HOME SECTION -->
+<section class="home">
+
+    <div>
+        <h2>Welcome to Cafe Corner</h2>
+
+        <p>Fresh Coffee • Delicious Food • Cozy Moments</p>
+
+        <a href="menu.html" class="btn">View Menu</a>
+    </div>
+
+</section>
+
+<!-- GALLERY SECTION -->
+<section class="gallery">
+
+    <h2>Our Cafe Gallery</h2>
+
+    <div class="gallery-images">
+
+        <img
+            src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=600"
+            alt="Cafe Interior"
+        >
+
+        <img
+            src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600"
+            alt="Coffee Cup"
+        >
+
+        <img
+            src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600"
+            alt="Coffee"
+        >
+
+    </div>
+
+</section>
+
+<!-- IMAGE PREVIEW -->
+<div class="preview" id="imagePreview">
+
+    <span class="close-preview" id="closePreview">&times;</span>
+
+    <img id="previewImage" src="" alt="Enlarged Gallery Image">
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-links">
+        <a href="home.html">Home</a>
+        <a href="menu.html">Shop</a>
+        <a href="menu.html">Categories</a>
+        <a href="about.html">About</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="cart.html">Cart</a>
+    </div>
+
+    <h3>Cafe Corner</h3>
+
+    <p>© 2026 Cafe Corner | Your Style, Your Identity</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// FEATURE 1: MOBILE NAVIGATION MENU
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function() {
+
+    navLinks.classList.toggle("show");
+
+    menuBtn.textContent =
+        navLinks.classList.contains("show") ? "✖" : "☰";
+
+});
+
+
+// FEATURE 2: DARK MODE / LIGHT MODE
+
+const themeBtn = document.getElementById("themeBtn");
+
+// Load saved theme
+try {
+    if (localStorage.getItem("cafeTheme") === "dark") {
+        document.body.classList.add("dark-mode");
+    }
+} catch (error) {
+    console.log("Theme storage is unavailable.");
+}
+
+function updateThemeButton() {
+
+    themeBtn.textContent =
+        document.body.classList.contains("dark-mode")
+        ? "☀️ Light Mode"
+        : "🌙 Dark Mode";
+
+}
+
+updateThemeButton();
+
+themeBtn.addEventListener("click", function() {
+
+    document.body.classList.toggle("dark-mode");
+
+    const currentTheme =
+        document.body.classList.contains("dark-mode")
+        ? "dark" : "light";
+
+    try {
+        localStorage.setItem("cafeTheme", currentTheme);
+    } catch (error) {
+        console.log("Unable to save theme.");
+    }
+
+    updateThemeButton();
+
+});
+
+
+// FEATURE 3: WEBSITE PAGE SEARCH
+
+const searchInput = document.getElementById("searchInput");
+const searchResult = document.getElementById("searchResult");
+
+const pages = [
+    { name: "Home", url: "home.html" },
+    { name: "About", url: "about.html" },
+    { name: "Menu", url: "menu.html" },
+    { name: "Reviews", url: "reviews.html" },
+    { name: "Contact", url: "contact.html" },
+    { name: "Cart", url: "cart.html" },
+    { name: "Login", url: "login.html" }
+];
+
+searchInput.addEventListener("input", function() {
+
+    const value = searchInput.value.trim().toLowerCase();
+
+    searchResult.replaceChildren();
+
+    if (value === "") {
+        return;
+    }
+
+    const foundPages = pages.filter(function(page) {
+
+        return page.name.toLowerCase().includes(value);
+
+    });
+
+    if (foundPages.length > 0) {
+
+        foundPages.forEach(function(page, index) {
+
+            const link = document.createElement("a");
+
+            link.href = page.url;
+            link.textContent = page.name;
+
+            if (index > 0) {
+                searchResult.append(" | ");
+            }
+
+            searchResult.appendChild(link);
+
+        });
+
+    } else {
+
+        searchResult.textContent = "No page found!";
+
+    }
+
+});
+
+
+// FEATURE 4: GALLERY IMAGE PREVIEW
+
+const galleryImages =
+    document.querySelectorAll(".gallery-images img");
+
+const imagePreview =
+    document.getElementById("imagePreview");
+
+const previewImage =
+    document.getElementById("previewImage");
+
+const closePreview =
+    document.getElementById("closePreview");
+
+// Open image preview
+galleryImages.forEach(function(image) {
+
+    image.addEventListener("click", function() {
+
+        imagePreview.style.display = "flex";
+
+        previewImage.src = image.src;
+        previewImage.alt = image.alt;
+
+    });
+
+});
+
+// Close image preview
+closePreview.addEventListener("click", function() {
+
+    imagePreview.style.display = "none";
+
+});
+
+// Close by clicking outside the image
+imagePreview.addEventListener("click", function(event) {
+
+    if (event.target === imagePreview) {
+
+        imagePreview.style.display = "none";
+
+    }
+
+});
+
+// Close preview with Escape key
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        imagePreview.style.display = "none";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,704 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Corner - Cart</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8f0;
+    color: #3e2723;
+    transition: 0.3s;
+}
+
+header {
+    background: #4e342e;
+    padding: 15px 5%;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.logo-icon {
+    width: 50px;
+    height: 50px;
+    background: #fff8f0;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+}
+
+.logo-text h1 {
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 25px;
+}
+
+.logo-text span {
+    color: #ffcc80;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 18px;
+    align-items: center;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    color: #ffcc80;
+}
+
+.login-link {
+    background: #ffcc80;
+    color: #4e342e !important;
+    padding: 9px 18px;
+    border-radius: 20px;
+}
+
+.menu-btn, .theme-btn {
+    background: #ffcc80;
+    color: #4e342e;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.menu-btn {
+    display: none;
+    font-size: 20px;
+}
+
+.cart-section {
+    min-height: 75vh;
+    padding: 60px 8%;
+}
+
+.cart-section h2 {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.cart-subtitle {
+    text-align: center;
+    margin-bottom: 35px;
+    color: #777;
+}
+
+.cart-container,
+.cart-summary {
+    max-width: 900px;
+    margin: auto;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.item-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.item-icon {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    background: #fff3e0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+}
+
+.item-info h3 {
+    margin-bottom: 7px;
+}
+
+.item-price {
+    color: #8d6e63;
+    font-weight: bold;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quantity button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: #8d6e63;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.remove-btn {
+    border: none;
+    background: #c62828;
+    color: white;
+    padding: 9px 13px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.cart-summary {
+    margin-top: 30px;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.cart-summary h3 {
+    margin-bottom: 18px;
+    font-size: 24px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+    font-size: 17px;
+}
+
+.grand-total {
+    border-top: 1px solid #ccc;
+    padding-top: 15px;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.cart-actions {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #8d6e63;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 25px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.btn:hover {
+    background: #5d4037;
+}
+
+.clear-btn {
+    background: #c62828;
+}
+
+.clear-btn:hover {
+    background: #8e0000;
+}
+
+.empty-cart {
+    text-align: center;
+    background: white;
+    padding: 50px 20px;
+    border-radius: 15px;
+    display: none;
+}
+
+.empty-cart div {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.empty-cart h3 {
+    margin-bottom: 15px;
+}
+
+.empty-cart p {
+    margin-bottom: 25px;
+    color: #777;
+}
+
+#orderMessage {
+    text-align: center;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.footer {
+    background: #171717;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 40px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.footer-links a:hover {
+    color: #d4a35c;
+}
+
+.footer h3 {
+    color: #d4a35c;
+    margin-bottom: 8px;
+}
+
+.footer p {
+    margin: 0;
+}
+
+/* Dark Mode */
+body.dark-mode {
+    background: #211815;
+    color: white;
+}
+
+body.dark-mode .cart-item,
+body.dark-mode .cart-summary,
+body.dark-mode .empty-cart {
+    background: #382923;
+    color: white;
+}
+
+body.dark-mode .cart-subtitle,
+body.dark-mode .empty-cart p {
+    color: #ddd;
+}
+
+body.dark-mode .item-icon {
+    background: #4e342e;
+}
+
+@media(max-width: 900px) {
+    .menu-btn {
+        display: block;
+    }
+
+    nav ul {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+}
+
+@media(max-width: 600px) {
+    .cart-section {
+        padding: 40px 5%;
+    }
+
+    .cart-section h2 {
+        font-size: 28px;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
+
+    .item-info {
+        width: 100%;
+    }
+
+    .cart-actions {
+        flex-direction: column;
+    }
+
+    .cart-actions .btn {
+        text-align: center;
+    }
+
+    .logo-text h1 {
+        font-size: 20px;
+    }
+
+    .footer-links {
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+
+    <a href="home.html" class="logo">
+        <div class="logo-icon">☕</div>
+        <div class="logo-text">
+            <h1>Cafe Corner</h1>
+            <span>BREW • BITE • RELAX</span>
+        </div>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" type="button">☰</button>
+
+    <ul id="navLinks">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html">Cart 🛒</a></li>
+        <li><a href="login.html" class="login-link">Login</a></li>
+    </ul>
+
+    <button class="theme-btn" id="themeBtn" type="button">
+        🌙 Dark Mode
+    </button>
+
+</nav>
+</header>
+
+<section class="cart-section">
+
+    <h2>🛒 My Shopping Cart</h2>
+
+    <p class="cart-subtitle">
+        Review your favourite food items before ordering.
+    </p>
+
+    <div class="cart-container">
+        <div id="cartItems"></div>
+
+        <div class="empty-cart" id="emptyCart">
+            <div>🛒</div>
+            <h3>Your Cart is Empty!</h3>
+            <p>Looks like you haven't added anything yet.</p>
+            <a href="menu.html" class="btn">Explore Our Menu</a>
+        </div>
+    </div>
+
+    <div class="cart-summary" id="cartSummary">
+
+        <h3>Order Summary</h3>
+
+        <div class="summary-row">
+            <span>Total Items</span>
+            <span id="totalItems">0</span>
+        </div>
+
+        <div class="summary-row grand-total">
+            <span>Total Amount</span>
+            <span id="totalAmount">₹0</span>
+        </div>
+
+        <div class="cart-actions">
+            <a href="menu.html" class="btn">← Continue Shopping</a>
+            <button class="btn clear-btn" id="clearCart" type="button">
+                Clear Cart
+            </button>
+            <button class="btn" id="placeOrder" type="button">
+                Place Order
+            </button>
+        </div>
+
+        <p id="orderMessage" aria-live="polite"></p>
+    </div>
+
+</section>
+
+<footer class="footer">
+    <div class="footer-links">
+        <a href="home.html">Home</a>
+        <a href="menu.html">Shop</a>
+        <a href="menu.html">Categories</a>
+        <a href="about.html">About</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="cart.html">Cart</a>
+    </div>
+
+    <h3>Cafe Corner</h3>
+    <p>© 2026 Cafe Corner | Your Style, Your Identity</p>
+</footer>
+
+<script>
+// 1. Mobile Navigation
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function() {
+    navLinks.classList.toggle("show");
+    menuBtn.textContent =
+        navLinks.classList.contains("show") ? "✖" : "☰";
+});
+
+// 2. Dark Mode
+const themeBtn = document.getElementById("themeBtn");
+
+function setTheme() {
+    let theme = "light";
+
+    try {
+        theme = localStorage.getItem("cafeTheme") || "light";
+    } catch (error) {
+        console.log("Theme storage unavailable.");
+    }
+
+    document.body.classList.toggle("dark-mode", theme === "dark");
+
+    themeBtn.textContent =
+        theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+}
+
+setTheme();
+
+themeBtn.addEventListener("click", function() {
+    const isDark = !document.body.classList.contains("dark-mode");
+
+    document.body.classList.toggle("dark-mode", isDark);
+
+    try {
+        localStorage.setItem("cafeTheme", isDark ? "dark" : "light");
+    } catch (error) {
+        console.log("Unable to save theme.");
+    }
+
+    themeBtn.textContent =
+        isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+});
+
+// 3. Cart Data
+let cart = [];
+
+try {
+    const storedCart = JSON.parse(localStorage.getItem("cafeCart") || "[]");
+
+    if (Array.isArray(storedCart)) {
+        cart = storedCart.filter(function(item) {
+            return item &&
+                typeof item.name === "string" &&
+                Number.isFinite(Number(item.price)) &&
+                Number(item.price) >= 0 &&
+                Number.isInteger(Number(item.quantity)) &&
+                Number(item.quantity) > 0;
+        }).map(function(item) {
+            return {
+                name: item.name,
+                price: Number(item.price),
+                icon: typeof item.icon === "string" ? item.icon : "🍽️",
+                quantity: Number(item.quantity)
+            };
+        });
+    }
+} catch (error) {
+    cart = [];
+}
+
+const cartItems = document.getElementById("cartItems");
+const emptyCart = document.getElementById("emptyCart");
+const cartSummary = document.getElementById("cartSummary");
+const orderMessage = document.getElementById("orderMessage");
+
+function saveCart() {
+    try {
+        localStorage.setItem("cafeCart", JSON.stringify(cart));
+        return true;
+    } catch (error) {
+        orderMessage.style.color = "red";
+        orderMessage.textContent = "Unable to save cart in this browser.";
+        return false;
+    }
+}
+
+// 4. Display Cart
+function renderCart() {
+    cartItems.replaceChildren();
+
+    let total = 0;
+    let itemCount = 0;
+
+    if (cart.length === 0) {
+        emptyCart.style.display = "block";
+        cartSummary.style.display = "none";
+    } else {
+        emptyCart.style.display = "none";
+        cartSummary.style.display = "block";
+    }
+
+    cart.forEach(function(item, index) {
+        total += item.price * item.quantity;
+        itemCount += item.quantity;
+
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        const info = document.createElement("div");
+        info.className = "item-info";
+
+        const icon = document.createElement("div");
+        icon.className = "item-icon";
+        icon.textContent = item.icon;
+
+        const details = document.createElement("div");
+
+        const name = document.createElement("h3");
+        name.textContent = item.name;
+
+        const price = document.createElement("p");
+        price.className = "item-price";
+        price.textContent = "₹" + item.price + " each";
+
+        details.append(name, price);
+        info.append(icon, details);
+
+        const quantity = document.createElement("div");
+        quantity.className = "quantity";
+
+        const minus = document.createElement("button");
+        minus.type = "button";
+        minus.textContent = "−";
+        minus.setAttribute("aria-label", "Decrease quantity");
+
+        const count = document.createElement("span");
+        count.textContent = item.quantity;
+
+        const plus = document.createElement("button");
+        plus.type = "button";
+        plus.textContent = "+";
+        plus.setAttribute("aria-label", "Increase quantity");
+
+        minus.addEventListener("click", function() {
+            if (cart[index].quantity > 1) {
+                cart[index].quantity--;
+            } else {
+                cart.splice(index, 1);
+            }
+
+            saveCart();
+            renderCart();
+        });
+
+        plus.addEventListener("click", function() {
+            cart[index].quantity++;
+            saveCart();
+            renderCart();
+        });
+
+        quantity.append(minus, count, plus);
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "remove-btn";
+        remove.textContent = "Remove";
+
+        remove.addEventListener("click", function() {
+            cart.splice(index, 1);
+            saveCart();
+            renderCart();
+        });
+
+        row.append(info, quantity, remove);
+        cartItems.appendChild(row);
+    });
+
+    document.getElementById("totalItems").textContent = itemCount;
+    document.getElementById("totalAmount").textContent = "₹" + total;
+}
+
+renderCart();
+
+// 5. Clear Cart
+document.getElementById("clearCart").addEventListener("click", function() {
+    if (cart.length === 0) return;
+
+    if (confirm("Are you sure you want to clear your cart?")) {
+        cart = [];
+
+        if (saveCart()) {
+            renderCart();
+            orderMessage.textContent = "";
+        }
+    }
+});
+
+// 6. Place Order Demo
+document.getElementById("placeOrder").addEventListener("click", function() {
+    if (cart.length === 0) return;
+
+    alert("Your demo order has been placed successfully! Thank you for choosing Cafe Corner.");
+
+    cart = [];
+
+    if (saveCart()) {
+        renderCart();
+        orderMessage.style.color = "green";
+        orderMessage.textContent =
+            "Thank you! Your demo order was successful.";
+    }
+});
+</script>
+
+</body>
+</html>

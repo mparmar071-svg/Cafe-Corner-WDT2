@@ -1,0 +1,882 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cafe Corner - Menu</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8f0;
+    color: #3e2723;
+    transition: 0.3s;
+}
+
+/* HEADER AND NAVBAR */
+header {
+    background: #4e342e;
+    padding: 15px 5%;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.logo-icon {
+    width: 50px;
+    height: 50px;
+    background: #fff8f0;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+}
+
+.logo-text h1 {
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 25px;
+}
+
+.logo-text span {
+    color: #ffcc80;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    color: #ffcc80;
+}
+
+.login-link {
+    background: #ffcc80;
+    color: #4e342e !important;
+    padding: 9px 18px;
+    border-radius: 20px;
+}
+
+.menu-btn {
+    display: none;
+    background: #ffcc80;
+    color: #4e342e;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.theme-btn {
+    background: #ffcc80;
+    color: #4e342e;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* SEARCH */
+.search-box {
+    display: flex;
+    justify-content: center;
+    padding: 18px;
+    background: #efebe9;
+}
+
+.search-box input {
+    width: 300px;
+    padding: 12px;
+    border: 1px solid #aaa;
+    border-radius: 20px 0 0 20px;
+    outline: none;
+}
+
+.search-box button {
+    padding: 12px 18px;
+    background: #8d6e63;
+    color: white;
+    border: none;
+    border-radius: 0 20px 20px 0;
+    cursor: pointer;
+}
+
+/* IMAGE SLIDER */
+.slider {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+    position: relative;
+    text-align: center;
+}
+
+.slider img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.slider button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.7);
+    color: white;
+    border: none;
+    padding: 14px 18px;
+    font-size: 24px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.slider button:hover {
+    background: #8d6e63;
+}
+
+.prev {
+    left: 30px;
+}
+
+.next {
+    right: 30px;
+}
+
+.slide-caption {
+    margin-top: 12px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.dots {
+    margin-top: 12px;
+}
+
+.dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    background: #aaa;
+    border-radius: 50%;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.dot.active {
+    background: #8d6e63;
+}
+
+/* MENU */
+.menu {
+    padding: 50px 8%;
+    background: #fffaf5;
+    min-height: 75vh;
+}
+
+.menu h2 {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 35px;
+}
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 230px));
+    justify-content: center;
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    width: 230px;
+    height: 350px;
+    padding: 20px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+/* FOOD PHOTOS */
+.food-icon {
+    width: 100%;
+    height: 130px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.food-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: #666;
+    margin-bottom: 10px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.price {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.btn {
+    display: inline-block;
+    background: #8d6e63;
+    color: white;
+    padding: 10px;
+    width: 140px;
+    border-radius: 25px;
+    text-decoration: none;
+    margin-top: auto;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #5d4037;
+}
+
+.cart {
+    text-align: center;
+    margin-top: 35px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.cart-total {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.back {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.card.hide {
+    display: none;
+}
+
+.no-result {
+    text-align: center;
+    font-size: 18px;
+    padding: 20px;
+    display: none;
+}
+
+/* DARK MODE */
+body.dark-mode {
+    background: #211815;
+    color: white;
+}
+
+body.dark-mode .menu {
+    background: #211815;
+}
+
+body.dark-mode .card {
+    background: #382923;
+    color: white;
+}
+
+body.dark-mode .card p {
+    color: #ddd;
+}
+
+body.dark-mode .search-box {
+    background: #382923;
+}
+
+body.dark-mode .slide-caption {
+    color: white;
+}
+
+/* FOOTER */
+.footer {
+    background: #171717;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 40px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.footer-links a:hover {
+    color: #d4a35c;
+}
+
+.footer h3 {
+    color: #d4a35c;
+    margin-bottom: 8px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    nav {
+        flex-wrap: wrap;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav ul {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+}
+
+@media(max-width: 700px) {
+    .menu-container {
+        grid-template-columns: 230px;
+    }
+
+    .slider img {
+        height: 280px;
+    }
+}
+
+@media(max-width: 450px) {
+    .logo-text h1 {
+        font-size: 20px;
+    }
+
+    .search-box input {
+        width: 65%;
+    }
+
+    .footer-links {
+        gap: 15px;
+    }
+
+    .slider img {
+        height: 220px;
+    }
+
+    .slider button {
+        padding: 10px;
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+<nav>
+
+    <a href="home.html" class="logo">
+        <div class="logo-icon">☕</div>
+        <div class="logo-text">
+            <h1>Cafe Corner</h1>
+            <span>BREW • BITE • RELAX</span>
+        </div>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" type="button">☰</button>
+
+    <ul id="navLinks">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html">Cart 🛒</a></li>
+        <li><a href="login.html" class="login-link">Login</a></li>
+    </ul>
+
+    <button class="theme-btn" id="themeBtn" type="button">
+        🌙 Dark Mode
+    </button>
+
+</nav>
+</header>
+
+<!-- SEARCH BAR -->
+<div class="search-box">
+    <input type="search" id="searchInput"
+    placeholder="Search food and drinks...">
+    <button type="button" id="searchBtn">Search</button>
+</div>
+
+<!-- IMAGE SLIDER -->
+<section class="slider">
+
+    <img id="sliderImage"
+    src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80"
+    alt="Cafe Food Collection">
+
+    <button class="prev" id="prevBtn">&#10094;</button>
+    <button class="next" id="nextBtn">&#10095;</button>
+
+    <div class="slide-caption" id="slideCaption">
+        Cappuccino
+    </div>
+
+    <div class="dots" id="dots"></div>
+
+</section>
+
+<!-- MENU SECTION -->
+<section class="menu">
+
+<h2>Our Menu</h2>
+
+<div class="menu-container">
+
+    <div class="card">
+        <div class="food-icon">
+            <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80" alt="Cappuccino">
+        </div>
+        <h3>Cappuccino</h3>
+        <p>Rich and creamy coffee</p>
+        <div class="price">₹120</div>
+        <button type="button" class="btn add-cart">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <div class="food-icon">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" alt="Cold Coffee">
+        </div>
+        <h3>Cold Coffee</h3>
+        <p>Chilled and refreshing</p>
+        <div class="price">₹140</div>
+        <button type="button" class="btn add-cart">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <div class="food-icon">
+            <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=600&q=80" alt="Cheese Pizza">
+        </div>
+        <h3>Cheese Pizza</h3>
+        <p>Cheesy and delicious pizza</p>
+        <div class="price">₹250</div>
+        <button type="button" class="btn add-cart">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <div class="food-icon">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Classic Burger">
+        </div>
+        <h3>Classic Burger</h3>
+        <p>Fresh and tasty burger</p>
+        <div class="price">₹180</div>
+        <button type="button" class="btn add-cart">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <div class="food-icon">
+            <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80" alt="French Fries">
+        </div>
+        <h3>French Fries</h3>
+        <p>Crispy golden fries</p>
+        <div class="price">₹100</div>
+        <button type="button" class="btn add-cart">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <div class="food-icon">
+            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80" alt="Grilled Sandwich">
+        </div>
+        <h3>Grilled Sandwich</h3>
+        <p>Hot and crispy sandwich</p>
+        <div class="price">₹160</div>
+        <button type="button" class="btn add-cart">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <div class="food-icon">
+            <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=600&q=80" alt="White Sauce Pasta">
+        </div>
+        <h3>White Sauce Pasta</h3>
+        <p>Creamy and delicious pasta</p>
+        <div class="price">₹220</div>
+        <button type="button" class="btn add-cart">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <div class="food-icon">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="Chocolate Cake">
+        </div>
+        <h3>Chocolate Cake</h3>
+        <p>Soft and delicious cake</p>
+        <div class="price">₹150</div>
+        <button type="button" class="btn add-cart">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <div class="food-icon">
+            <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=600&q=80" alt="Cupcake">
+        </div>
+        <h3>Cupcake</h3>
+        <p>Soft and sweet cupcake</p>
+        <div class="price">₹90</div>
+        <button type="button" class="btn add-cart">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <div class="food-icon">
+            <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80" alt="Fresh Milkshake">
+        </div>
+        <h3>Fresh Milkshake</h3>
+        <p>Thick and refreshing shake</p>
+        <div class="price">₹170</div>
+        <button type="button" class="btn add-cart">Add to Cart</button>
+    </div>
+
+</div>
+
+<p class="no-result" id="noResult">No food items found!</p>
+
+<div class="cart" id="cartCount">
+    🛒 Cart: 0 items
+</div>
+
+<div class="cart-total" id="cartTotal">
+    Total: ₹0
+</div>
+
+<div class="back">
+    <a href="home.html" class="btn">← Back to Home</a>
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-links">
+        <a href="home.html">Home</a>
+        <a href="menu.html">Shop</a>
+        <a href="menu.html">Categories</a>
+        <a href="about.html">About</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="cart.html">Cart</a>
+    </div>
+
+    <h3>Cafe Corner</h3>
+    <p>© 2026 Cafe Corner | All Rights Reserved</p>
+
+</footer>
+
+<script>
+
+// 1. MOBILE NAVIGATION
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function() {
+    navLinks.classList.toggle("show");
+
+    menuBtn.textContent =
+        navLinks.classList.contains("show") ? "✖" : "☰";
+});
+
+// 2. DARK MODE
+const themeBtn = document.getElementById("themeBtn");
+
+if (localStorage.getItem("cafeTheme") === "dark") {
+    document.body.classList.add("dark-mode");
+    themeBtn.textContent = "☀️ Light Mode";
+} else {
+    themeBtn.textContent = "🌙 Dark Mode";
+}
+
+themeBtn.addEventListener("click", function() {
+    document.body.classList.toggle("dark-mode");
+
+    if (document.body.classList.contains("dark-mode")) {
+        localStorage.setItem("cafeTheme", "dark");
+        themeBtn.textContent = "☀️ Light Mode";
+    } else {
+        localStorage.setItem("cafeTheme", "light");
+        themeBtn.textContent = "🌙 Dark Mode";
+    }
+});
+
+// 3. FOOD SEARCH
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+const cards = document.querySelectorAll(".card");
+const noResult = document.getElementById("noResult");
+
+function searchFood() {
+    const searchValue = searchInput.value.trim().toLowerCase();
+    let found = 0;
+
+    cards.forEach(function(card) {
+        const foodName = card.querySelector("h3").textContent.toLowerCase();
+        const foodDescription = card.querySelector("p").textContent.toLowerCase();
+
+        if (foodName.includes(searchValue) ||
+            foodDescription.includes(searchValue)) {
+            card.classList.remove("hide");
+            found++;
+        } else {
+            card.classList.add("hide");
+        }
+    });
+
+    noResult.style.display = found === 0 ? "block" : "none";
+}
+
+searchBtn.addEventListener("click", searchFood);
+searchInput.addEventListener("input", searchFood);
+
+// 4. FOOD IMAGE SLIDER
+const slides = [
+    {
+        name: "Cappuccino",
+        image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+        name: "Cold Coffee",
+        image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+        name: "Cheese Pizza",
+        image: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+        name: "Classic Burger",
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+        name: "French Fries",
+        image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+        name: "Grilled Sandwich",
+        image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+        name: "White Sauce Pasta",
+        image: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+        name: "Chocolate Cake",
+        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+        name: "Cupcake",
+        image: "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+        name: "Fresh Milkshake",
+        image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=1200&q=80"
+    }
+];
+
+let currentSlide = 0;
+
+const sliderImage = document.getElementById("sliderImage");
+const slideCaption = document.getElementById("slideCaption");
+const dotsContainer = document.getElementById("dots");
+
+// Create 10 navigation dots
+slides.forEach(function(slide, index) {
+    const dot = document.createElement("span");
+
+    dot.className = "dot";
+
+    dot.addEventListener("click", function() {
+        changeSlide(index);
+        restartAutoSlide();
+    });
+
+    dotsContainer.appendChild(dot);
+});
+
+function changeSlide(index) {
+    currentSlide = index;
+
+    sliderImage.src = slides[currentSlide].image;
+    slideCaption.textContent = slides[currentSlide].name;
+
+    const dots = document.querySelectorAll(".dot");
+
+    dots.forEach(function(dot) {
+        dot.classList.remove("active");
+    });
+
+    dots[currentSlide].classList.add("active");
+}
+
+// NEXT BUTTON
+document.getElementById("nextBtn").addEventListener("click", function() {
+    currentSlide = (currentSlide + 1) % slides.length;
+    changeSlide(currentSlide);
+    restartAutoSlide();
+});
+
+// PREVIOUS BUTTON
+document.getElementById("prevBtn").addEventListener("click", function() {
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    changeSlide(currentSlide);
+    restartAutoSlide();
+});
+
+// AUTOMATIC SLIDER
+let autoSlide = setInterval(function() {
+    currentSlide = (currentSlide + 1) % slides.length;
+    changeSlide(currentSlide);
+}, 3000);
+
+// Restart automatic slider after manual click
+function restartAutoSlide() {
+    clearInterval(autoSlide);
+
+    autoSlide = setInterval(function() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        changeSlide(currentSlide);
+    }, 3000);
+}
+
+// First slide
+changeSlide(0);
+
+// 5. SHARED CART USING LOCAL STORAGE
+let cart = JSON.parse(localStorage.getItem("cafeCart") || "[]");
+
+const cartCount = document.getElementById("cartCount");
+const cartTotal = document.getElementById("cartTotal");
+const addCartButtons = document.querySelectorAll(".add-cart");
+
+function updateCartSummary() {
+    let totalItems = 0;
+    let totalPrice = 0;
+
+    cart.forEach(function(item) {
+        totalItems += item.quantity;
+        totalPrice += item.price * item.quantity;
+    });
+
+    cartCount.textContent = "🛒 Cart: " + totalItems + " items";
+    cartTotal.textContent = "Total: ₹" + totalPrice;
+}
+
+addCartButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+
+        const card = button.closest(".card");
+        const foodName = card.querySelector("h3").textContent;
+        const priceText = card.querySelector(".price").textContent;
+        const price = Number(priceText.replace("₹", ""));
+
+        const foodImage = card.querySelector(".food-icon img").src;
+
+        const existingItem = cart.find(function(item) {
+            return item.name === foodName;
+        });
+
+        if (existingItem) {
+            existingItem.quantity++;
+        } else {
+            cart.push({
+                name: foodName,
+                price: price,
+                image: foodImage,
+                quantity: 1
+            });
+        }
+
+        localStorage.setItem("cafeCart", JSON.stringify(cart));
+
+        updateCartSummary();
+
+        button.textContent = "Added ✓";
+
+        setTimeout(function() {
+            button.textContent = "Add to Cart";
+        }, 1000);
+    });
+});
+
+// SHOW SAVED CART
+updateCartSummary();
+
+</script>
+
+</body>
+</html>

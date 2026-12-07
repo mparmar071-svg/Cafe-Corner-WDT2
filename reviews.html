@@ -1,0 +1,1176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Corner - Reviews</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8f0;
+    color: #3e2723;
+    transition: 0.3s;
+}
+
+body.dark-mode {
+    background: #211815;
+    color: white;
+}
+
+header {
+    background: #4e342e;
+    padding: 15px 5%;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.logo-icon {
+    width: 50px;
+    height: 50px;
+    background: #fff8f0;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+}
+
+.logo-text h1 {
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 25px;
+}
+
+.logo-text span {
+    color: #ffcc80;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 18px;
+    align-items: center;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    color: #ffcc80;
+}
+
+.login-link {
+    background: #ffcc80;
+    color: #4e342e !important;
+    padding: 9px 18px;
+    border-radius: 20px;
+}
+
+.menu-btn, .theme-btn {
+    background: #ffcc80;
+    color: #4e342e;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.menu-btn {
+    display: none;
+}
+
+/* SEARCH BAR */
+.search-box {
+    display: flex;
+    justify-content: center;
+    padding: 18px;
+    background: #efebe9;
+}
+
+.search-box input {
+    width: 300px;
+    max-width: 70%;
+    padding: 12px;
+    border: 1px solid #aaa;
+    border-radius: 20px 0 0 20px;
+    outline: none;
+}
+
+.search-box button {
+    padding: 12px 18px;
+    background: #8d6e63;
+    color: white;
+    border: none;
+    border-radius: 0 20px 20px 0;
+    cursor: pointer;
+}
+
+body.dark-mode .search-box {
+    background: #382923;
+}
+
+/* REVIEWS */
+.reviews {
+    padding: 60px 8%;
+    background: #f5eee8;
+    min-height: 75vh;
+}
+
+body.dark-mode .reviews {
+    background: #211815;
+}
+
+.reviews h2 {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 30px;
+}
+
+.review-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.review-card {
+    background: white;
+    width: 280px;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+}
+
+.review-card p {
+    line-height: 1.6;
+    margin-bottom: 12px;
+    color: #555;
+}
+
+.review-card h3 {
+    font-size: 18px;
+}
+
+.stars {
+    color: #ff9800;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+/* REVIEW FORM */
+.review-form {
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+}
+
+.review-form h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.review-form input,
+.review-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.review-form textarea {
+    height: 100px;
+    resize: none;
+}
+
+/* ERROR MESSAGES */
+.review-error {
+    display: block;
+    color: red;
+    font-size: 14px;
+    text-align: left;
+    margin-top: -10px;
+    margin-bottom: 12px;
+}
+
+.rating-stars {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 5px 0 18px;
+}
+
+.rating-stars button {
+    background: none;
+    border: none;
+    font-size: 32px;
+    color: #ccc;
+    cursor: pointer;
+    padding: 0;
+}
+
+.rating-stars button.active {
+    color: #ff9800;
+}
+
+.rating-text {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.btn {
+    display: inline-block;
+    background: #8d6e63;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #5d4037;
+}
+
+.review-form .btn {
+    width: 100%;
+}
+
+#reviewMessage {
+    text-align: center;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.back {
+    text-align: center;
+    margin-top: 25px;
+}
+
+/* DELETE AND REPLY BUTTONS */
+.review-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.delete-review,
+.reply-button {
+    border: none;
+    border-radius: 20px;
+    padding: 8px 15px;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.delete-review {
+    background: #c62828;
+}
+
+.delete-review:hover {
+    background: #9b1c1c;
+}
+
+.reply-button {
+    background: #8d6e63;
+}
+
+.reply-button:hover {
+    background: #5d4037;
+}
+
+/* REPLY AREA */
+.reply-area {
+    margin-top: 12px;
+    text-align: left;
+}
+
+.reply-area input {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    margin-bottom: 8px;
+}
+
+.reply-display {
+    background: #f5eee8;
+    color: #3e2723;
+    border-left: 3px solid #8d6e63;
+    border-radius: 5px;
+    padding: 9px;
+    margin-top: 10px;
+    font-size: 14px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+body.dark-mode .review-card,
+body.dark-mode .review-form {
+    background: #382923;
+    color: white;
+}
+
+body.dark-mode .review-card p {
+    color: #ddd;
+}
+
+body.dark-mode .review-form input,
+body.dark-mode .review-form textarea {
+    background: #211815;
+    color: white;
+    border-color: #777;
+}
+
+body.dark-mode .reply-display {
+    background: #211815;
+    color: #fff8f0;
+}
+
+.review-card.hide {
+    display: none;
+}
+
+.no-result {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    font-size: 18px;
+}
+
+/* FOOTER */
+.footer {
+    background: #171717;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 40px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.footer-links a:hover {
+    color: #d4a35c;
+}
+
+.footer h3 {
+    color: #d4a35c;
+    margin-bottom: 8px;
+}
+
+.footer p {
+    margin: 0;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width: 900px) {
+    .menu-btn {
+        display: block;
+    }
+
+    nav ul {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+}
+
+@media(max-width: 500px) {
+    .logo-text h1 {
+        font-size: 20px;
+    }
+
+    .search-box input {
+        width: 65%;
+    }
+
+    .review-card {
+        width: 100%;
+    }
+
+    .footer-links {
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+
+    <a href="home.html" class="logo">
+        <div class="logo-icon">☕</div>
+        <div class="logo-text">
+            <h1>Cafe Corner</h1>
+            <span>BREW • BITE • RELAX</span>
+        </div>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" type="button">☰</button>
+
+    <ul id="navLinks">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html">Cart 🛒</a></li>
+        <li><a href="login.html" class="login-link">Login</a></li>
+    </ul>
+
+    <button class="theme-btn" id="themeBtn" type="button">
+        🌙 Dark Mode
+    </button>
+
+</nav>
+</header>
+
+<!-- SEARCH BAR -->
+<div class="search-box">
+    <input type="search" id="searchInput"
+           placeholder="Search reviews...">
+    <button type="button" id="searchBtn">Search</button>
+</div>
+
+<section class="reviews">
+
+    <h2>Customer Reviews</h2>
+
+    <div class="review-container" id="reviewContainer">
+
+        <div class="review-card" data-review-id="default-riya">
+            <div class="stars">★★★★★</div>
+            <p>"Amazing coffee and very peaceful atmosphere. I really enjoyed my visit!"</p>
+            <h3>- Riya</h3>
+        </div>
+
+        <div class="review-card" data-review-id="default-aarav">
+            <div class="stars">★★★★★</div>
+            <p>"The pizza was delicious and the staff was very friendly."</p>
+            <h3>- Aarav</h3>
+        </div>
+
+        <div class="review-card" data-review-id="default-priya">
+            <div class="stars">★★★★★</div>
+            <p>"Beautiful cafe and tasty food. Definitely coming again!"</p>
+            <h3>- Priya</h3>
+        </div>
+
+    </div>
+
+    <p class="no-result" id="noResult">
+        No reviews found!
+    </p>
+
+    <!-- REVIEW FORM -->
+    <div class="review-form">
+
+        <h3>Write Your Review</h3>
+
+        <form id="reviewForm">
+
+            <input type="text" id="reviewName"
+                placeholder="Your Name"
+                minlength="2" maxlength="40">
+
+            <small class="review-error" id="nameError"></small>
+
+            <p style="text-align:center; margin-bottom:8px;">
+                Select Your Rating
+            </p>
+
+            <div class="rating-stars" id="ratingStars">
+                <button type="button" data-rating="1">★</button>
+                <button type="button" data-rating="2">★</button>
+                <button type="button" data-rating="3">★</button>
+                <button type="button" data-rating="4">★</button>
+                <button type="button" data-rating="5">★</button>
+            </div>
+
+            <small class="review-error" id="ratingError"></small>
+
+            <p class="rating-text" id="ratingText">
+                No rating selected
+            </p>
+
+            <textarea id="reviewText"
+                placeholder="Write your review..."
+                minlength="5" maxlength="500"></textarea>
+
+            <small class="review-error" id="textError"></small>
+
+            <button type="submit" class="btn">
+                Submit Review
+            </button>
+
+            <p id="reviewMessage" aria-live="polite"></p>
+
+        </form>
+    </div>
+
+    <div class="back">
+        <a href="home.html" class="btn">
+            ← Back to Home
+        </a>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-links">
+        <a href="home.html">Home</a>
+        <a href="menu.html">Shop</a>
+        <a href="menu.html">Categories</a>
+        <a href="about.html">About</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="cart.html">Cart</a>
+    </div>
+
+    <h3>Cafe Corner</h3>
+    <p>© 2026 Cafe Corner | Your Style, Your Identity</p>
+
+</footer>
+
+<script>
+
+// 1. MOBILE NAVIGATION
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function() {
+
+    navLinks.classList.toggle("show");
+
+    menuBtn.textContent =
+        navLinks.classList.contains("show") ? "✖" : "☰";
+
+});
+
+
+// 2. DARK MODE
+const themeBtn = document.getElementById("themeBtn");
+
+try {
+    if (localStorage.getItem("cafeTheme") === "dark") {
+        document.body.classList.add("dark-mode");
+    }
+} catch (error) {
+    console.log("Theme storage unavailable.");
+}
+
+function updateThemeButton() {
+
+    themeBtn.textContent =
+        document.body.classList.contains("dark-mode")
+        ? "☀️ Light Mode"
+        : "🌙 Dark Mode";
+
+}
+
+updateThemeButton();
+
+themeBtn.addEventListener("click", function() {
+
+    document.body.classList.toggle("dark-mode");
+
+    const theme = document.body.classList.contains("dark-mode")
+        ? "dark" : "light";
+
+    try {
+        localStorage.setItem("cafeTheme", theme);
+    } catch (error) {
+        console.log("Unable to save theme.");
+    }
+
+    updateThemeButton();
+
+});
+
+
+// 3. SEARCH REVIEWS
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+const noResult = document.getElementById("noResult");
+
+function searchReviews() {
+
+    const query = searchInput.value.trim().toLowerCase();
+    const reviewCards = document.querySelectorAll(".review-card");
+
+    let found = 0;
+
+    reviewCards.forEach(function(card) {
+
+        const matches =
+            card.textContent.toLowerCase().includes(query);
+
+        card.classList.toggle("hide", !matches);
+
+        if (matches) found++;
+
+    });
+
+    noResult.style.display = found === 0 ? "block" : "none";
+
+}
+
+searchBtn.addEventListener("click", searchReviews);
+searchInput.addEventListener("input", searchReviews);
+
+
+// 4. INTERACTIVE STAR RATING
+let selectedRating = 0;
+
+const ratingButtons =
+    document.querySelectorAll("#ratingStars button");
+
+const ratingText = document.getElementById("ratingText");
+
+ratingButtons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        selectedRating = Number(button.dataset.rating);
+
+        ratingButtons.forEach(function(star) {
+
+            star.classList.toggle(
+                "active",
+                Number(star.dataset.rating) <= selectedRating
+            );
+
+        });
+
+        ratingText.textContent =
+            "You selected " + selectedRating + " out of 5 stars.";
+
+    });
+
+});
+
+
+// 5. GET SAVED REPLIES
+function getAllReplies() {
+
+    try {
+
+        const replies = JSON.parse(
+            localStorage.getItem("cafeReviewReplies") || "{}"
+        );
+
+        return replies && typeof replies === "object"
+            && !Array.isArray(replies) ? replies : {};
+
+    } catch (error) {
+
+        return {};
+
+    }
+
+}
+
+
+// 6. GET DELETED REVIEW IDS
+function getDeletedReviewIds() {
+
+    try {
+
+        const ids = JSON.parse(
+            localStorage.getItem("cafeDeletedReviews") || "[]"
+        );
+
+        return Array.isArray(ids) ? ids : [];
+
+    } catch (error) {
+
+        return [];
+
+    }
+
+}
+
+
+// 7. DISPLAY REPLY
+function showReply(card, reply) {
+
+    let replyDisplay = card.querySelector(".reply-display");
+
+    if (!replyDisplay) {
+
+        replyDisplay = document.createElement("div");
+        replyDisplay.className = "reply-display";
+
+        card.appendChild(replyDisplay);
+
+    }
+
+    replyDisplay.textContent = "Reply: " + reply;
+
+}
+
+
+// 8. ADD DELETE AND REPLY BUTTONS
+function addReviewActions(card, reviewId) {
+
+    card.dataset.reviewId = reviewId;
+
+    if (card.querySelector(".review-actions")) return;
+
+    const actions = document.createElement("div");
+    actions.className = "review-actions";
+
+    const replyButton = document.createElement("button");
+    replyButton.type = "button";
+    replyButton.className = "reply-button";
+    replyButton.textContent = "Reply";
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "delete-review";
+    deleteButton.textContent = "Delete";
+
+    actions.append(replyButton, deleteButton);
+    card.appendChild(actions);
+
+
+    // REPLY INPUT AREA
+    const replyArea = document.createElement("div");
+    replyArea.className = "reply-area";
+    replyArea.hidden = true;
+
+    const replyInput = document.createElement("input");
+    replyInput.type = "text";
+    replyInput.maxLength = 300;
+    replyInput.placeholder = "Write your reply...";
+
+    const sendReply = document.createElement("button");
+    sendReply.type = "button";
+    sendReply.className = "reply-button";
+    sendReply.textContent = "Send Reply";
+
+    replyArea.append(replyInput, sendReply);
+    card.appendChild(replyArea);
+
+
+    // SHOW OR HIDE REPLY BOX
+    replyButton.addEventListener("click", function() {
+
+        replyArea.hidden = !replyArea.hidden;
+
+        if (!replyArea.hidden) {
+            replyInput.focus();
+        }
+
+    });
+
+
+    // SAVE REPLY
+    sendReply.addEventListener("click", function() {
+
+        const reply = replyInput.value.trim();
+
+        if (reply === "") {
+            alert("Please write your reply.");
+            return;
+        }
+
+        const allReplies = getAllReplies();
+
+        allReplies[reviewId] = reply;
+
+        try {
+
+            localStorage.setItem(
+                "cafeReviewReplies",
+                JSON.stringify(allReplies)
+            );
+
+        } catch (error) {
+
+            alert("Unable to save reply in this browser.");
+            return;
+
+        }
+
+        showReply(card, reply);
+
+        replyInput.value = "";
+        replyArea.hidden = true;
+
+    });
+
+
+    // DELETE REVIEW
+    deleteButton.addEventListener("click", function() {
+
+        const confirmed = confirm(
+            "Are you sure you want to delete this review?"
+        );
+
+        if (!confirmed) return;
+
+        const deletedIds = getDeletedReviewIds();
+
+        if (!deletedIds.includes(reviewId)) {
+            deletedIds.push(reviewId);
+        }
+
+        try {
+
+            localStorage.setItem(
+                "cafeDeletedReviews",
+                JSON.stringify(deletedIds)
+            );
+
+        } catch (error) {}
+
+        const allReplies = getAllReplies();
+
+        delete allReplies[reviewId];
+
+        try {
+
+            localStorage.setItem(
+                "cafeReviewReplies",
+                JSON.stringify(allReplies)
+            );
+
+        } catch (error) {}
+
+        card.remove();
+
+        updateNoReviews();
+
+    });
+
+
+    // LOAD OLD REPLY
+    const savedReply = getAllReplies()[reviewId];
+
+    if (savedReply) {
+        showReply(card, savedReply);
+    }
+
+}
+
+
+// 9. UPDATE NO REVIEWS MESSAGE
+function updateNoReviews() {
+
+    const visibleCards =
+        document.querySelectorAll(".review-card:not(.hide)");
+
+    noResult.style.display =
+        visibleCards.length === 0 ? "block" : "none";
+
+}
+
+
+// 10. DISPLAY NEW REVIEW
+function displayReview(name, rating, message, reviewId) {
+
+    const card = document.createElement("div");
+    card.className = "review-card";
+
+    const stars = document.createElement("div");
+    stars.className = "stars";
+
+    stars.textContent =
+        "★".repeat(rating) + "☆".repeat(5 - rating);
+
+    const reviewText = document.createElement("p");
+    reviewText.textContent = '"' + message + '"';
+
+    const reviewerName = document.createElement("h3");
+    reviewerName.textContent = "- " + name;
+
+    card.append(stars, reviewText, reviewerName);
+
+    reviewContainer.appendChild(card);
+
+    addReviewActions(card, reviewId);
+
+}
+
+
+// 11. LOAD SAVED REVIEWS
+function loadSavedReviews() {
+
+    let savedReviews = [];
+
+    try {
+
+        savedReviews = JSON.parse(
+            localStorage.getItem("cafeReviews") || "[]"
+        );
+
+        if (!Array.isArray(savedReviews)) {
+            savedReviews = [];
+        }
+
+    } catch (error) {
+
+        savedReviews = [];
+
+    }
+
+    const deletedIds = getDeletedReviewIds();
+
+    savedReviews.forEach(function(review, index) {
+
+        const reviewId = review && review.id
+            ? review.id : "saved-review-" + index;
+
+        if (
+            review &&
+            typeof review.name === "string" &&
+            typeof review.message === "string" &&
+            Number.isInteger(review.rating) &&
+            review.rating >= 1 &&
+            review.rating <= 5 &&
+            !deletedIds.includes(reviewId)
+        ) {
+
+            displayReview(
+                review.name,
+                review.rating,
+                review.message,
+                reviewId
+            );
+
+        }
+
+    });
+
+}
+
+loadSavedReviews();
+
+
+// ADD BUTTONS TO DEFAULT REVIEWS
+document.querySelectorAll(".review-card[data-review-id]")
+.forEach(function(card) {
+
+    const reviewId = card.dataset.reviewId;
+
+    if (getDeletedReviewIds().includes(reviewId)) {
+
+        card.remove();
+
+    } else {
+
+        addReviewActions(card, reviewId);
+
+    }
+
+});
+
+updateNoReviews();
+
+
+// 12. SUBMIT NEW REVIEW WITH ERROR MESSAGES
+const reviewForm = document.getElementById("reviewForm");
+
+const reviewContainer =
+    document.getElementById("reviewContainer");
+
+const reviewMessage =
+    document.getElementById("reviewMessage");
+
+reviewForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("reviewName").value.trim();
+
+    const message =
+        document.getElementById("reviewText").value.trim();
+
+    const nameError = document.getElementById("nameError");
+    const ratingError = document.getElementById("ratingError");
+    const textError = document.getElementById("textError");
+
+    // CLEAR OLD ERRORS
+    nameError.textContent = "";
+    ratingError.textContent = "";
+    textError.textContent = "";
+    reviewMessage.textContent = "";
+
+    let isValid = true;
+
+    // NAME VALIDATION
+    if (name === "") {
+
+        nameError.textContent = "Please enter your name.";
+        isValid = false;
+
+    }
+    else if (name.length < 2) {
+
+        nameError.textContent = "Please enter a valid name.";
+        isValid = false;
+
+    }
+
+
+
+    // REVIEW VALIDATION
+    if (message === "") {
+
+        textError.textContent = "Please write your review.";
+        isValid = false;
+
+    }
+    else if (message.length < 5) {
+
+        textError.textContent =
+            "Review must contain at least 5 characters.";
+
+        isValid = false;
+
+    }
+
+    // GENERAL ERROR MESSAGE
+    if (!isValid) {
+
+        reviewMessage.style.color = "red";
+
+        reviewMessage.textContent =
+            "We cannot submit your review! Please enter  detail.";
+
+        return;
+
+    }
+
+    // SAVE REVIEW
+    const reviewId = "review-" + Date.now() + "-" +
+        Math.random().toString(36).slice(2, 8);
+
+    const newReview = {
+        id: reviewId,
+        name: name,
+        rating: selectedRating,
+        message: message
+    };
+
+    let savedReviews = [];
+
+    try {
+
+        savedReviews = JSON.parse(
+            localStorage.getItem("cafeReviews") || "[]"
+        );
+
+        if (!Array.isArray(savedReviews)) {
+            savedReviews = [];
+        }
+
+        savedReviews.push(newReview);
+
+        localStorage.setItem(
+            "cafeReviews",
+            JSON.stringify(savedReviews)
+        );
+
+    } catch (error) {
+
+        reviewMessage.style.color = "red";
+
+        reviewMessage.textContent =
+            "Unable to save review. Please try again.";
+
+        return;
+
+    }
+
+    // DISPLAY REVIEW
+    displayReview(name, selectedRating, message, reviewId);
+
+    reviewMessage.style.color = "green";
+
+    reviewMessage.textContent =
+        "Thank you! Your review has been submitted successfully.";
+
+    // RESET FORM
+    reviewForm.reset();
+
+    selectedRating = 0;
+
+    ratingButtons.forEach(function(star) {
+        star.classList.remove("active");
+    });
+
+    ratingText.textContent = "No rating selected";
+
+    searchInput.value = "";
+
+    searchReviews();
+
+});
+
+</script>
+
+</body>
+</html>
